@@ -1,0 +1,74 @@
+# mailyazi settings. Every line is optional: what you leave out keeps its
+# default. This file is also the list of defaults.
+
+# Shown on Enter for HTML emails; the file name is added at the end. The first
+# installed command is used. If none is, the email opens as plain text.
+viewers = [
+  ["hglow", "-p"],
+  ["w3m", "-o", "auto_image=false", "-o", "display_image=false", "-I", "UTF-8", "-O", "UTF-8", "-T", "text/html"],
+]
+# Turns HTML into text for the preview: HTML on standard input, text on
+# standard output, {width} is replaced. Must not load remote content.
+previewers = [
+  ["hglow", "-no-color", "-theme", "dark", "-width", "{width}"],
+  ["w3m", "-dump", "-I", "UTF-8", "-O", "UTF-8", "-T", "text/html", "-cols", "{width}"],
+]
+
+downloads = "~/Downloads"
+page_size = 50
+preview_delay = "150ms"
+# Accurate attachment marks. May cost one more lookup per email: set it to
+# false if folders open slowly.
+attachment_marks = true
+# Name of the trash folder, only needed if himalaya does not recognise it.
+trash = ""
+
+[himalaya]
+command = "himalaya"
+config = ""          # like himalaya -c
+account = ""         # like himalaya -a
+timeout = "30s"
+send_timeout = "2m"
+
+# Key names: letters, "enter", "space", "esc", "up", "ctrl+d", "pgdown", ...
+[keys]
+up = ["k", "up"]
+down = ["j", "down"]
+top = ["g", "home"]
+bottom = ["G", "end"]
+page_up = ["ctrl+u", "pgup"]
+page_down = ["ctrl+d", "pgdown"]
+left = ["h", "left"]
+right = ["l", "right"]
+open = ["enter"]
+select = ["space"]
+clear = ["esc"]
+search = ["/"]
+refresh = ["r"]
+more = ["n"]
+read = ["u"]
+star = ["s"]
+move = ["m"]
+delete = ["d"]
+attachments = ["a"]
+compose = ["c"]
+reply = ["R"]
+reply_all = ["A"]
+forward = ["F"]
+help = ["?"]
+quit = ["q"]
+
+# Colours: "0" to "255" (0 to 15 follow your terminal theme) or "#rrggbb".
+[colors]
+accent = "4"         # titles, focused column
+cursor_bg = "4"      # selected row, focused column
+cursor_fg = "0"
+inactive_bg = "8"    # selected row, other columns
+inactive_fg = "15"
+unread = "12"
+star = "3"
+attachment = "6"
+selected = "5"
+dim = "8"            # dates, borders, hints
+error = "1"
+success = "2"
